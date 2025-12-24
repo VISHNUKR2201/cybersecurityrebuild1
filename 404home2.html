@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | CyberShield Pro</title>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Matrix Rain Effect Background */
+        .matrix-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .rain-column {
+            position: absolute;
+            top: -100%;
+            color: #0f0;
+            font-size: 20px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 5px #0f0;
+            animation: rain-fall linear infinite;
+        }
+
+        @keyframes rain-fall {
+            to {
+                top: 100%;
+            }
+        }
+
+        /* Main Container */
+        .error-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        /* Terminal Interface */
+        .terminal {
+            background: rgba(0, 20, 10, 0.9);
+            border: 3px solid #00ff88;
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+        }
+
+        .terminal-header {
+            background: #001a0d;
+            padding: 15px;
+            border-bottom: 2px solid #00ff88;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27ca3f; }
+
+        .terminal-title {
+            color: #00ff88;
+            font-size: 0.9rem;
+            margin-left: 20px;
+        }
+
+        .terminal-body {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        /* Command Line Interface */
+        .command-line {
+            margin-bottom: 20px;
+        }
+
+        .prompt {
+            color: #00ff88;
+        }
+
+        .path {
+            color: #4dffb8;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: #00ff88;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* 404 Display */
+        .ascii-art {
+            color: #00ff88;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.2;
+            margin: 30px 0;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+        }
+
+        .error-message-terminal {
+            color: #ff5555;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .security-alert {
+            color: #ffaa00;
+            border-left: 3px solid #ffaa00;
+            padding-left: 15px;
+            margin: 25px 0;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(0, 30, 15, 0.8);
+            border: 1px solid #00ff88;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 30px 0;
+        }
+
+        .progress-label {
+            color: #00ff88;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0, 20, 10, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #00ff88;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            border-radius: 10px;
+            transition: width 1s linear;
+        }
+
+        /* Buttons */
+        .terminal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .terminal-btn {
+            padding: 12px 25px;
+            border: 2px solid #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .terminal-btn:hover {
+            background: #00ff88;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .terminal-btn-primary {
+            background: rgba(0, 255, 136, 0.3);
+        }
+
+        /* System Scan Animation */
+        .scan-animation {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 20, 10, 0.6);
+            border: 1px solid #00ff88;
+            border-radius: 5px;
+        }
+
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff88, transparent);
+            width: 0%;
+            animation: scan 2s ease-in-out infinite;
+        }
+
+        @keyframes scan {
+            0% { width: 0%; margin-left: 0; }
+            50% { width: 100%; margin-left: 0; }
+            100% { width: 0%; margin-left: 100%; }
+        }
+
+        /* Error Codes */
+        .error-codes {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .error-code-item {
+            background: rgba(255, 85, 85, 0.1);
+            border: 1px solid #ff5555;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .terminal-body {
+                padding: 20px;
+            }
+            
+            .terminal-buttons {
+                flex-direction: column;
+            }
+            
+            .terminal-btn {
+                min-width: 100%;
+            }
+            
+            .ascii-art {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-wrapper {
+                padding: 1rem;
+            }
+            
+            .terminal-body {
+                padding: 15px;
+            }
+            
+            .ascii-art {
+                font-size: 8px;
+            }
+        }
+    </style>
+ </head>
+ <body>
+  <!-- Matrix Rain Background -->
+  <div class="matrix-rain" id="matrixRain"></div>
+  
+  <!-- Main Terminal Interface -->
+  <div class="error-wrapper">
+   <div class="terminal">
+    <div class="terminal-header">
+     <div class="terminal-dots">
+      <div class="dot dot-red"></div>
+      <div class="dot dot-yellow"></div>
+      <div class="dot dot-green"></div>
+     </div>
+     <div class="terminal-title">
+      root@cybershield:~# 404_ERROR_TERMINAL
+     </div>
+    </div>
+    <div class="terminal-body">
+     <!-- Command Line Interface -->
+     <div class="command-line">
+      <span class="prompt">$</span> <span class="path">/var/www/cybershield</span> <span class="cursor"></span>
+     </div>
+     
+     <!-- ASCII Art 404 -->
+     <div class="ascii-art" id="asciiArt">
+      ██████╗  ██████╗ ██╗  ██╗
+      ██╔══██╗██╔═████╗██║  ██║
+      ██████╔╝██║██╔██║███████║
+      ██╔═══╝ ████╔╝██║╚════██║
+      ██║     ╚██████╔╝     ██║
+      ╚═╝      ╚═════╝      ╚═╝
+      
+      ██████╗ ██████╗  ██████╗ ██████╗ 
+      ██╔══██╗██╔══██╗██╔═══██╗██╔══██╗
+      ██║  ██║██████╔╝██║   ██║██████╔╝
+      ██║  ██║██╔══██╗██║   ██║██╔═══╝ 
+      ██████╔╝██║  ██║╚██████╔╝██║     
+      ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝     
+     </div>
+     
+     <!-- Error Message -->
+     <div class="error-message-terminal">
+      <span style="color: #ff5555;">[ERROR]</span> HTTP 404: PAGE_NOT_FOUND_EXCEPTION
+     </div>
+     
+     <!-- Security Alert -->
+     <div class="security-alert">
+      <strong>[SECURITY ALERT]</strong> Unauthorized path access detected. Intrusion attempt logged.
+     </div>
+     
+     <!-- System Scan Animation -->
+     <div class="scan-animation">
+      <div>SYSTEM SCAN IN PROGRESS...</div>
+      <div class="scan-line"></div>
+      <div style="margin-top: 10px; color: #00ff88;">Scanning for valid navigation paths...</div>
+     </div>
+     
+     <!-- Error Codes -->
+     <div class="error-codes">
+      <div class="error-code-item">ERR_CONNECTION_REFUSED</div>
+      <div class="error-code-item">HTTP_STATUS_404</div>
+      <div class="error-code-item">INVALID_PATH_ACCESS</div>
+     </div>
+     
+     <!-- Progress Bar -->
+     <div class="progress-container">
+      <div class="progress-label">
+       <span>Auto-redirect progress:</span>
+       <span id="countdown">5 seconds</span>
+      </div>
+      <div class="progress-bar">
+       <div class="progress-fill" id="progressFill"></div>
+      </div>
+     </div>
+     
+     <!-- Buttons -->
+     <div class="terminal-buttons">
+      <a href="home2.html" class="terminal-btn terminal-btn-primary">RETURN TO HOMEPAGE (CTRL+H)</a>
+      <a href="javascript:history.back()" class="terminal-btn">GO BACK (ESC)</a>
+      <a href="home2.html" class="terminal-btn">ALTERNATE HOMEPAGE</a>
+     </div>
+     
+     <!-- Final Command -->
+     <div class="command-line" style="margin-top: 30px;">
+      <span class="prompt">$</span> <span class="path">/var/www/cybershield</span> <span id="finalCommand">initiate_redirect --target=home2.html --timeout=5s</span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Matrix Rain Effect
+        function createMatrixRain() {
+            const matrix = document.getElementById('matrixRain');
+            const columns = Math.floor(window.innerWidth / 20);
+            
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'rain-column';
+                column.style.left = (i * 20) + 'px';
+                column.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                column.style.animationDelay = Math.random() + 's';
+                
+                // Add characters to column
+                const chars = '01アイウエオカキクケコサシスセソタチツテト';
+                const charCount = Math.floor(Math.random() * 30) + 20;
+                
+                for (let j = 0; j < charCount; j++) {
+                    const char = document.createElement('div');
+                    char.textContent = chars[Math.floor(Math.random() * chars.length)];
+                    char.style.opacity = Math.random();
+                    column.appendChild(char);
+                }
+                
+                matrix.appendChild(column);
+            }
+        }
+
+        // Countdown and Progress Bar
+        let seconds = 5;
+        const countdownElement = document.getElementById('countdown');
+        const progressFill = document.getElementById('progressFill');
+        const finalCommand = document.getElementById('finalCommand');
+
+        const countdown = setInterval(() => {
+            seconds--;
+            countdownElement.textContent = seconds + ' second' + (seconds !== 1 ? 's' : '');
+            
+            // Update progress bar
+            const progress = ((5 - seconds) / 5) * 100;
+            progressFill.style.width = progress + '%';
+            
+            // Update command text
+            finalCommand.textContent = `initiate_redirect --target=home2.html --timeout=${seconds}s`;
+            
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.location.href = 'home2.html';
+            }
+        }, 1000);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'h') {
+                e.preventDefault();
+                window.location.href = 'home2.html';
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                history.back();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                window.location.href = 'home2.html';
+            } else if (e.key === 'a' || e.key === 'A') {
+                e.preventDefault();
+                window.location.href = 'home2.html';
+            }
+        });
+
+        // Typewriter effect for initial command
+        function typeWriterEffect() {
+            const command = "find / -name 'requested_page' 2>/dev/null | grep -v 'Permission denied'";
+            let i = 0;
+            const speed = 50;
+            
+            function typeChar() {
+                if (i < command.length) {
+                    document.querySelector('.cursor').insertAdjacentHTML('beforebegin', command.charAt(i));
+                    i++;
+                    setTimeout(typeChar, speed);
+                }
+            }
+            
+            setTimeout(typeChar, 1000);
+        }
+
+        // Initialize effects
+        window.onload = function() {
+            createMatrixRain();
+            typeWriterEffect();
+            
+            // Add click anywhere to redirect (except buttons)
+            document.body.addEventListener('click', (e) => {
+                if (!e.target.closest('.terminal-btn') && !e.target.closest('.terminal-header')) {
+                    window.location.href = 'home2.html';
+                }
+            });
+        };
+
+        // ASCII art animation
+        const asciiArt = document.getElementById('asciiArt');
+        const originalText = asciiArt.textContent;
+        
+        function glitchAscii() {
+            const chars = '01!@#$%^&*()_+-=[]{}|;:,.<>?/~`';
+            let glitchedText = originalText;
+            
+            // Randomly replace some characters
+            for (let i = 0; i < 10; i++) {
+                const pos = Math.floor(Math.random() * glitchedText.length);
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                glitchedText = glitchedText.substring(0, pos) + char + glitchedText.substring(pos + 1);
+            }
+            
+            asciiArt.textContent = glitchedText;
+            
+            setTimeout(() => {
+                asciiArt.textContent = originalText;
+            }, 100);
+        }
+
+        // Random glitch effect
+        setInterval(glitchAscii, 2000);
+    </script>
+ </body>
+</html>

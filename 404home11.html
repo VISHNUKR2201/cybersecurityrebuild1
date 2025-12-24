@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | CyberShield</title>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cyber Grid Background */
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        /* Scan Line Animation */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00ff88, transparent);
+            animation: scan 3s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            z-index: 2;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* 404 Content Container */
+        .error-container {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 10;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 404 Number */
+        .error-code {
+            font-size: 12rem;
+            color: #00ff88;
+            font-weight: bold;
+            text-shadow: 0 0 50px rgba(0, 255, 136, 0.8);
+            line-height: 1;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 30px rgba(0, 255, 136, 0.5), 0 0 60px rgba(0, 255, 136, 0.3);
+            }
+            to {
+                text-shadow: 0 0 60px rgba(0, 255, 136, 0.8), 0 0 90px rgba(0, 255, 136, 0.5);
+            }
+        }
+
+        /* Error Title */
+        .error-title {
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Error Message */
+        .error-message {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        /* Hacker Icon */
+        .hacker-icon {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            background: rgba(26, 31, 58, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            margin: 3rem auto;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .countdown-title {
+            color: #ffffff;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .time-unit {
+            background: rgba(10, 14, 39, 0.8);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 80px;
+            border: 2px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .time-value {
+            font-size: 2.5rem;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .time-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Redirect Message */
+        .redirect-message {
+            color: #b0b0b0;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Action Buttons */
+        .error-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid #00ff88;
+            background: transparent;
+            color: #00ff88;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background: #00ff88;
+            color: #0a0e27;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .btn-primary {
+            background: #00ff88;
+            color: #0a0e27;
+        }
+
+        .btn-primary:hover {
+            background: #00cc6a;
+            border-color: #00cc6a;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 8rem;
+            }
+
+            .error-title {
+                font-size: 2rem;
+            }
+
+            .error-message {
+                font-size: 1rem;
+            }
+
+            .hacker-icon {
+                font-size: 4rem;
+            }
+
+            .timer {
+                flex-wrap: wrap;
+            }
+
+            .time-unit {
+                min-width: 70px;
+            }
+
+            .time-value {
+                font-size: 2rem;
+            }
+
+            .error-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 6rem;
+            }
+
+            .error-title {
+                font-size: 1.6rem;
+            }
+
+            .error-message {
+                font-size: 0.95rem;
+            }
+
+            .time-unit {
+                min-width: 60px;
+                padding: 0.8rem;
+            }
+
+            .time-value {
+                font-size: 1.8rem;
+            }
+
+            .countdown {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+ </head>
+ <body>
+  <div class="scan-line"></div>
+  <div class="cyber-grid"></div>
+  <div class="error-container">
+   <div class="hacker-icon">
+    👨‍💻
+   </div>
+   <div class="error-code">
+    404
+   </div>
+   <h1 class="error-title">SECURITY BREACH DETECTED</h1>
+   <p class="error-message">The requested page has been encrypted or moved to a secure location. Our security systems have logged this access attempt. You will be automatically redirected to the homepage.</p>
+   <div class="countdown">
+    <div class="countdown-title">
+     Redirecting to Homepage in:
+    </div>
+    <div class="timer" id="timer">
+     <div class="time-unit">
+      <div class="time-value" id="seconds">
+       5
+      </div>
+      <div class="time-label">
+       SECONDS
+      </div>
+     </div>
+    </div>
+    <p class="redirect-message">You will be automatically redirected to our homepage</p>
+   </div>
+   <div class="error-buttons"><a href="index.html" class="btn btn-primary">Go to Homepage Now</a> <a href="javascript:history.back()" class="btn">Go Back</a>
+   </div>
+  </div>
+  <script>
+        // Countdown Timer for Auto-Redirect
+        let seconds = 5;
+        const timerElement = document.getElementById('seconds');
+        
+        const countdown = setInterval(() => {
+            seconds--;
+            timerElement.textContent = seconds;
+            
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.location.href = 'index.html';
+            }
+        }, 1000);
+
+        // Create floating binary numbers effect
+        function createBinaryFloaters() {
+            const body = document.body;
+            for (let i = 0; i < 15; i++) {
+                const binary = document.createElement('div');
+                binary.textContent = Math.random() > 0.5 ? '1' : '0';
+                binary.style.position = 'absolute';
+                binary.style.color = 'rgba(0, 255, 136, 0.2)';
+                binary.style.fontSize = Math.random() * 15 + 8 + 'px';
+                binary.style.left = Math.random() * 100 + 'vw';
+                binary.style.top = Math.random() * 100 + 'vh';
+                binary.style.animation = `float ${Math.random() * 5 + 3}s ease-in-out infinite`;
+                binary.style.animationDelay = Math.random() * 2 + 's';
+                binary.style.pointerEvents = 'none';
+                binary.style.zIndex = '1';
+                body.appendChild(binary);
+            }
+        }
+
+        // Start binary floaters effect
+        setTimeout(createBinaryFloaters, 1000);
+
+        // Add keyboard shortcut for going home
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Add click anywhere to redirect
+        document.body.addEventListener('click', (e) => {
+            // Don't redirect if clicking on buttons
+            if (!e.target.closest('.btn')) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+ </body>
+</html>
